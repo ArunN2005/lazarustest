@@ -7,5 +7,24 @@
 </head>
 <body>
     <h1>Welcome to the simple Node.js website!</h1>
+    
+    <!-- Container for backend data -->
+    <div id="message-container">
+        <p>Loading data from backend...</p>
+    </div>
+
+    <!-- Script to fetch data -->
+    <script>
+        fetch('/api/message')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('message-container');
+                container.innerHTML = `<p style="color: green; font-weight: bold;">Backend says: ${data.message}</p>`;
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+                document.getElementById('message-container').innerHTML = '<p style="color: red;">Failed to load data from backend.</p>';
+            });
+    </script>
 </body>
 </html>
