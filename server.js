@@ -5,9 +5,15 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// New API endpoint for the frontend to fetch
-app.get('/api/message', (req, res) => {
-    res.json({ message: 'Hello from the Node.js backend!' });
+// New API endpoint for the frontend to fetch users
+app.get('/api/users', (req, res) => {
+    const users = [
+        { id: 1, name: 'Alice Smith', role: 'Designer' },
+        { id: 2, name: 'Bob Johnson', role: 'Developer' },
+        { id: 3, name: 'Charlie Brown', role: 'Manager' },
+        { id: 4, name: 'Diana Prince', role: 'Engineer' }
+    ];
+    res.json(users);
 });
 
 app.listen(PORT, () => {
